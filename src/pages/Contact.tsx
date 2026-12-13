@@ -21,49 +21,35 @@ export default function Contact() {
     message: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
 
     setIsSubmitting(true);
 
-    try {
-      const response = await fetch("/api/send-whatsapp", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          phone: form.phone.trim(),
-          message: form.message.trim(),
-        }),
-      });
+    const cleanName = form.name.trim();
+    const cleanPhone = form.phone.trim();
+    const cleanMessage = form.message.trim();
 
-      const data = await response.json().catch(() => null);
+    const text = [
+      "Olá! Gostaria de entrar em contato pelo site da TOŪ.",
+      `Nome: ${cleanName}`,
+      cleanPhone ? `Telefone / WhatsApp: ${cleanPhone}` : null,
+      `Mensagem:\n${cleanMessage}`,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
-      if (!response.ok) {
-        throw new Error(data?.error || "Não foi possível enviar a mensagem.");
-      }
+    const url = whatsappLink(text);
+    window.open(url, "_blank", "noopener,noreferrer");
 
-      toast({
-        title: "Mensagem enviada",
-        description: "Recebemos sua mensagem e responderemos em breve.",
-      });
+    toast({
+      title: "Abrindo WhatsApp",
+      description: "A conversa foi preparada com os dados do formulário.",
+    });
 
-      setForm({ name: "", phone: "", message: "" });
-    } catch (error) {
-      toast({
-        title: "Erro ao enviar",
-        description:
-          error instanceof Error
-            ? error.message
-            : "Tente novamente em instantes ou fale direto pelo WhatsApp.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    setForm({ name: "", phone: "", message: "" });
+    setIsSubmitting(false);
   };
 
   const whatsappMessage =
@@ -179,7 +165,7 @@ export default function Contact() {
                   className="w-full"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? "Enviando..." : "Enviar Mensagem"}
+                  {isSubmitting ? "Abrindo WhatsApp..." : "Enviar Mensagem"}
                 </Button>
               </form>
             </div>
