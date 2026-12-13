@@ -58,8 +58,8 @@ export const projects: Project[] = [
     prices: [{ label: "Conjunto com 3", price: 169.9 }],
     description:
       "Composição de três quadros em tamanho compacto. As artes e molduras são 100% personalizáveis de acordo com a preferência do cliente (imagens meramente ilustrativas).",
-    coverImage: getAssetPath("/trio-botanico.jpg"),
-    images: [getAssetPath("/trio-botanico.jpg")].filter(Boolean) as string[],
+    coverImage: getAssetPath("/trio-20x20.jpeg"),
+    images: [getAssetPath("/trio-20x20.jpeg")].filter(Boolean) as string[],
   },
   {
     id: "trio-30x30",
@@ -70,8 +70,8 @@ export const projects: Project[] = [
     prices: [{ label: "Conjunto com 3", price: 198.0 }],
     description:
       "Trio de proporções equilibradas para ambientes sofisticados. Artes e acabamentos customizáveis conforme o gosto do cliente (imagens ilustrativas).",
-    coverImage: getAssetPath("/trio-botanico.jpg"),
-    images: [getAssetPath("/trio-botanico.jpg")].filter(Boolean) as string[],
+    coverImage: getAssetPath("/trio-30x30.jpeg"),
+    images: [getAssetPath("/trio-30x30.jpeg")].filter(Boolean) as string[],
   },
   {
     id: "trio-40x50",
@@ -82,10 +82,8 @@ export const projects: Project[] = [
     prices: [{ label: "Conjunto com 3", price: 389.0 }],
     description:
       "Peças de destaque em grande formato para paredes principais. Escolha as artes e paleta de cores do seu projeto (imagens ilustrativas).",
-    coverImage: getAssetPath("/trio-grandes-formatos.jpg"),
-    images: [getAssetPath("/trio-grandes-formatos.jpg")].filter(
-      Boolean,
-    ) as string[],
+    coverImage: getAssetPath("/trio-40x50.jpeg"),
+    images: [getAssetPath("/trio-40x50.jpeg")].filter(Boolean) as string[],
   },
   {
     id: "trio-essencial",
@@ -96,10 +94,8 @@ export const projects: Project[] = [
     prices: [{ label: "Conjunto Essencial", price: 125.9 }],
     description:
       "A seleção essencial da TOŪ, unindo versatilidade e estética refinada. Composição e artes feitas sob medida para você (imagens ilustrativas).",
-    coverImage: getAssetPath("/quadros-abstratos.jpg"),
-    images: [getAssetPath("/quadros-abstratos.jpg")].filter(
-      Boolean,
-    ) as string[],
+    coverImage: getAssetPath("/trio-30x30.jpeg"),
+    images: [getAssetPath("/trio-30x30.jpeg")].filter(Boolean) as string[],
   },
   {
     id: "almofadas-lisas",
@@ -110,11 +106,8 @@ export const projects: Project[] = [
     prices: [{ label: "Unidade", price: 39.9 }],
     description:
       "Almofadas em tecido nobre e toque suave. As cores dos tecidos, estampas e composições são ajustadas ao gosto do cliente (imagens ilustrativas).",
-    coverImage: getAssetPath("/almofadas-ambientacao.jpg"),
-    images: [
-      getAssetPath("/almofadas-ambientacao.jpg"),
-      getAssetPath("/manta-almofadas.jpg"),
-    ].filter(Boolean) as string[],
+    coverImage: getAssetPath("/trio-40x50.jpeg"),
+    images: [getAssetPath("/trio-40x50.jpeg")].filter(Boolean) as string[],
   },
   {
     id: "cabideiro",
@@ -128,10 +121,10 @@ export const projects: Project[] = [
     ],
     description:
       "Funcionalidade e design alinhados em um cabideiro robusto e elegante em madeira. Medidas e detalhes adaptáveis ao seu espaço (imagens ilustrativas).",
-    coverImage: getAssetPath("/cabideiro-detalhes.jpg"),
+    coverImage: getAssetPath("/cabideiro-exclusivo.jpeg"),
     images: [
-      getAssetPath("/cabideiro-detalhes.jpg"),
-      getAssetPath("/panos-cabideiro.jpg"),
+      getAssetPath("/cabideiro-exclusivo.jpeg"),
+      getAssetPath("/kit-3-cabideiros.jpeg"),
     ].filter(Boolean) as string[],
   },
   {
@@ -146,10 +139,10 @@ export const projects: Project[] = [
     ],
     description:
       "Kit com três unidades para harmonizar ambientes privativos ou de entrada. Opções de personalização de acabamento em madeira (imagens ilustrativas).",
-    coverImage: getAssetPath("/cabideiro-detalhes.jpg"),
+    coverImage: getAssetPath("/kit-3-cabideiros.jpeg"),
     images: [
-      getAssetPath("/cabideiro-detalhes.jpg"),
-      getAssetPath("/panos-cabideiro.jpg"),
+      getAssetPath("/kit-3-cabideiros.jpeg"),
+      getAssetPath("/cabideiro-exclusivo.jpeg"),
     ].filter(Boolean) as string[],
   },
   {
@@ -161,8 +154,8 @@ export const projects: Project[] = [
     prices: [{ label: "A partir de", price: 49.9, startingAt: true }],
     description:
       "Peças afetivas e exclusivas criadas sob encomenda para celebrar momentos únicos. Escolha temas, nomes e elementos decorativos (imagens ilustrativas).",
-    coverImage: getAssetPath("/porta-maternidade.jpg"),
-    images: [getAssetPath("/porta-maternidade.jpg")].filter(
+    coverImage: getAssetPath("/porta-maternidade.jpeg"),
+    images: [getAssetPath("/porta-maternidade.jpeg")].filter(
       Boolean,
     ) as string[],
   },

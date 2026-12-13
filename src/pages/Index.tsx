@@ -10,14 +10,14 @@ const Index = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const gridImages = [
-    "/trio-botanico.jpg",
-    "/almofadas-ambientacao.jpg",
-    "/quadros-abstratos.jpg",
-    "/cabideiro-detalhes.jpg",
-    "/manta-almofadas.jpg",
-    "/porta-maternidade.jpg",
-    "/panos-cabideiro.jpg",
-    "/trio-grandes-formatos.jpg",
+    "/trio-40x50.jpeg",
+    "/trio-30x30.jpeg",
+    "/trio-20x20.jpeg",
+    "/porta-maternidade.jpeg",
+    "/kit-3-cabideiros.jpeg",
+    "/cabideiro-exclusivo.jpeg",
+    "/trio-40x50.jpeg",
+    "/cabideiro-exclusivo.jpeg",
   ];
 
   const handleMouseMove = (e: React.MouseEvent) => {
