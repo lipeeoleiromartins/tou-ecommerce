@@ -5,7 +5,12 @@ import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { useToast } from "../hooks/use-toast";
 import { MessageCircle, Instagram, MapPin } from "lucide-react";
-import { INSTAGRAM_URL, INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsappLink } from "../config/site";
+import {
+  INSTAGRAM_URL,
+  INSTAGRAM_HANDLE,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "../config/site";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -24,12 +29,12 @@ export default function Contact() {
 
     const text = [
       "Olá! Vim pelo site da TOŪ.",
-      `Nome: ${cleanName}`,
-      cleanPhone ? `Telefone / WhatsApp: ${cleanPhone}` : null,
-      `Mensagem: ${cleanMessage}`,
+      `*Nome:* ${cleanName}`,
+      cleanPhone ? `*Telefone / WhatsApp:* ${cleanPhone}` : null,
+      `*Mensagem:*\n${cleanMessage}`,
     ]
       .filter(Boolean)
-      .join("\n");
+      .join("\n\n");
 
     window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
 
@@ -41,7 +46,8 @@ export default function Contact() {
     setForm({ name: "", phone: "", message: "" });
   };
 
-  const whatsappMessage = "Olá! Gostaria de solicitar um orçamento ou tirar dúvidas sobre as peças da TOŪ.";
+  const whatsappMessage =
+    "Olá! Gostaria de solicitar um orçamento ou tirar dúvidas sobre as peças da TOŪ.";
 
   return (
     <Layout showEchelonFooter>
@@ -50,7 +56,8 @@ export default function Contact() {
           <div className="space-y-4">
             <h1 className="text-display">Contato</h1>
             <p className="text-xl text-muted-foreground">
-              Entre em contacto para encomendas sob medida, dúvidas sobre tamanhos ou projetos especiais.
+              Entre em contacto para encomendas sob medida, dúvidas sobre
+              tamanhos ou projetos especiais.
             </p>
           </div>
 
@@ -64,7 +71,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-label">WhatsApp</p>
-                    <a 
+                    <a
                       href={whatsappLink(whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -81,7 +88,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-label">Instagram</p>
-                    <a 
+                    <a
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -98,7 +105,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-label">Localização</p>
-                    <p className="text-lg font-medium text-foreground">São Paulo, SP — Brasil</p>
+                    <p className="text-lg font-medium text-foreground">
+                      São Paulo, SP — Brasil
+                    </p>
                   </div>
                 </div>
               </div>
@@ -109,31 +118,39 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Nome</label>
-                  <Input 
+                  <Input
                     required
                     value={form.name}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
-                    placeholder="O seu nome" 
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setForm({ ...form, name: e.target.value })
+                    }
+                    placeholder="O seu nome"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Telefone / WhatsApp</label>
-                  <Input 
+                  <label className="text-sm font-medium">
+                    Telefone / WhatsApp
+                  </label>
+                  <Input
                     value={form.phone}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="(11) 99999-9999" 
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                      setForm({ ...form, phone: e.target.value })
+                    }
+                    placeholder="(11) 99999-9999"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Mensagem</label>
-                  <Textarea 
+                  <Textarea
                     required
                     rows={4}
                     value={form.message}
-                    onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Descreva o seu projeto ou pedido..." 
+                    onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+                      setForm({ ...form, message: e.target.value })
+                    }
+                    placeholder="Descreva o seu projeto ou pedido..."
                   />
                 </div>
 
