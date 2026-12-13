@@ -17,10 +17,27 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const cleanName = form.name.trim();
+    const cleanPhone = form.phone.trim();
+    const cleanMessage = form.message.trim();
+
+    const text = [
+      "Olá! Vim pelo site da TOŪ.",
+      `Nome: ${cleanName}`,
+      cleanPhone ? `Telefone / WhatsApp: ${cleanPhone}` : null,
+      `Mensagem: ${cleanMessage}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
+
     toast({
-      title: "Mensagem enviada",
-      description: "Obrigado pelo contacto! Retornaremos em breve.",
+      title: "Redirecionando para o WhatsApp",
+      description: "Sua mensagem foi preparada para envio direto no WhatsApp.",
     });
+
     setForm({ name: "", phone: "", message: "" });
   };
 
@@ -121,7 +138,7 @@ export default function Contact() {
                 </div>
 
                 <Button type="submit" className="w-full">
-                  Enviar Mensagem
+                  Enviar no WhatsApp
                 </Button>
               </form>
             </div>

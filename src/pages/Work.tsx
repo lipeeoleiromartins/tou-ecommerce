@@ -1,6 +1,6 @@
 import { Layout } from "../components/Layout";
 import { ProjectListItem } from "../components/ProjectListItem";
-import { projects, formatPrice, lowestPrice } from "../data/projects";
+import { projects } from "../data/projects";
 
 export default function Work() {
   return (
@@ -17,7 +17,8 @@ export default function Work() {
             </h1>
           </div>
           <p className="max-w-md text-sm md:text-base text-foreground/90 font-normal leading-relaxed">
-            Peças com arte estilizada e exclusiva. Temas específicos têm taxa de criação/ajuste.
+            Peças com arte estilizada e exclusiva. Valores e encomendas sob
+            consulta pelo WhatsApp.
           </p>
         </div>
       </section>
@@ -25,23 +26,21 @@ export default function Work() {
       {/* Lista de Projetos */}
       <section className="pb-24">
         <div className="space-y-2">
-          {projects.map((project, index) => {
-            const low = lowestPrice(project);
-            const price =
-              project.prices.length > 1 && !low.startingAt ? `A partir de ${formatPrice(low)}` : formatPrice(low);
-            return (
-              <div key={project.id} className="transition-all duration-300 hover:bg-card/50">
-                <ProjectListItem
-                  id={project.id}
-                  title={project.title}
-                  tags={project.tags}
-                  price={price}
-                  image={project.coverImage}
-                  index={index}
-                />
-              </div>
-            );
-          })}
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className="transition-all duration-300 hover:bg-card/50"
+            >
+              <ProjectListItem
+                id={project.id}
+                title={project.title}
+                tags={project.tags}
+                price="Sob consulta"
+                image={project.coverImage}
+                index={index}
+              />
+            </div>
+          ))}
         </div>
       </section>
     </Layout>
